@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ورقة نشاط 2 — الرقم 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:#ddd;
+  padding:1rem;
+  display:flex;flex-direction:column;align-items:center;gap:1rem;
+}
+.toolbar{
+  background:#fff;border-radius:12px;padding:.7rem 1.2rem;
+  display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;
+  justify-content:center;width:100%;max-width:820px;
+  box-shadow:0 2px 12px rgba(0,0,0,.1);
+}
+.toolbar span{font-weight:700;color:#0E7490;font-size:.95rem;flex:1;min-width:120px;}
+.tbtn{padding:.5rem 1.3rem;border-radius:8px;border:none;font-family:'Tajawal',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;}
+.tbtn.p{background:#0891B2;color:#fff;}
+.tbtn.p:hover{background:#0E7490;}
+
+/* A4 */
+.sheet{
+  width:210mm;min-height:297mm;background:#fff;
+  box-shadow:0 6px 30px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+}
+
+/* HEADER — different color theme */
+.hdr{
+  background:linear-gradient(135deg,#0E7490,#0891B2,#7C3AED);
+  padding:1rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.hdr::after{
+  content:'';position:absolute;bottom:-20px;right:60px;
+  width:80px;height:80px;border-radius:50%;
+  background:rgba(255,255,255,.06);
+}
+.hdr-brand{font-family:'Amiri',serif;font-size:1rem;color:rgba(255,255,255,.65);}
+.hdr-title{font-family:'Amiri',serif;font-size:1.7rem;font-weight:700;color:#FDE68A;line-height:1.1;}
+.hdr-sub{font-size:.8rem;color:rgba(255,255,255,.6);margin-top:.15rem;}
+.hdr-num{
+  font-size:5.5rem;font-weight:900;color:#fff;
+  line-height:1;text-shadow:0 3px 12px rgba(0,0,0,.3);
+  font-family:'Arial Black','Tajawal',sans-serif;
+}
+.sheet-badge{
+  font-size:.7rem;font-weight:700;color:rgba(255,255,255,.7);
+  text-align:center;margin-top:.2rem;
+  background:rgba(255,255,255,.15);border-radius:10px;padding:2px 8px;
+}
+
+/* NAME BAR */
+.namebar{
+  display:flex;align-items:center;gap:.8rem;
+  padding:.55rem 1.4rem;background:#ECFEFF;
+  border-bottom:2px dashed #A5F3FC;
+}
+.nl{font-size:.85rem;font-weight:700;color:#0E7490;white-space:nowrap;}
+.nline{flex:1;border-bottom:2px solid #06B6D4;height:1rem;}
+.nline.sm{width:70px;flex:none;}
+.stars-row{font-size:1.1rem;letter-spacing:2px;}
+
+/* BODY */
+.body{padding:.9rem 1.3rem;display:flex;flex-direction:column;gap:.85rem;flex:1;}
+
+/* SECTION */
+.sec{border:2px solid #A5F3FC;border-radius:14px;padding:.8rem 1rem;background:#F0FDFF;position:relative;}
+.sec-hdr{display:flex;align-items:center;gap:.45rem;margin-bottom:.55rem;}
+.sec-bubble{
+  width:26px;height:26px;border-radius:50%;
+  background:#0891B2;color:#fff;
+  font-size:.82rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sec-lbl{font-size:.95rem;font-weight:800;color:#0E7490;}
+.sec-inst{font-size:.72rem;color:#0891B2;margin-right:auto;}
+
+/* ─── ACT 1: COLOR CRYSTALS ─── */
+.color-row{display:flex;align-items:flex-end;justify-content:space-around;gap:1rem;flex-wrap:wrap;padding:.3rem 0;}
+.color-block{display:flex;flex-direction:column;align-items:center;gap:.4rem;}
+.color-lbl{font-size:.72rem;font-weight:700;color:#0E7490;text-align:center;}
+.palette{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;margin-top:.3rem;}
+.pal-dot{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.8);box-shadow:0 1px 4px rgba(0,0,0,.15);}
+.color-note{font-size:.68rem;color:#0891B2;text-align:center;margin-top:.2rem;font-weight:700;}
+
+/* ─── ACT 2: CONNECT ─── */
+.connect-wrap{display:flex;align-items:stretch;gap:.5rem;padding:.2rem 0;}
+.connect-col{display:flex;flex-direction:column;gap:.55rem;flex:0 0 auto;}
+.c-box{
+  border:2.5px solid #A5F3FC;border-radius:10px;
+  padding:.35rem .7rem;background:#fff;text-align:center;
+  min-width:75px;
+}
+.c-box.num{font-family:'Arial Black',sans-serif;font-size:1.8rem;font-weight:900;color:#0E7490;}
+.c-box.word{font-family:'Amiri',serif;font-size:1.3rem;font-weight:700;color:#0E7490;}
+.c-box.emoji{font-size:1.3rem;}
+.connect-mid{
+  flex:1;border:1.5px dashed #A5F3FC;border-radius:10px;
+  background:rgba(6,182,212,.04);
+  display:flex;align-items:center;justify-content:center;
+  min-height:80px;
+}
+.connect-hint{font-size:.7rem;color:#67E8F9;font-weight:700;writing-mode:vertical-rl;}
+.c-right{display:flex;flex-direction:column;gap:.55rem;flex:0 0 auto;}
+.c-right-box{
+  border:2.5px dashed #A5F3FC;border-radius:10px;
+  padding:.35rem .7rem;background:#F0FDFF;text-align:center;
+  min-width:80px;
+}
+.c-right-box.emoji{font-size:1.4rem;}
+.c-right-box.word{font-family:'Amiri',serif;font-size:1.2rem;font-weight:700;color:#0E7490;}
+.c-right-box.num{font-family:'Arial Black',sans-serif;font-size:1.6rem;font-weight:900;color:#0891B2;}
+
+/* ─── ACT 3: DRAW ─── */
+.draw-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;}
+.draw-card{
+  border:2px solid #A5F3FC;border-radius:12px;
+  padding:.5rem .4rem;background:#fff;text-align:center;
+}
+.draw-example{font-size:1.4rem;margin-bottom:.2rem;}
+.draw-box{
+  border:2px dashed #A5F3FC;border-radius:8px;
+  height:3.5rem;background:linear-gradient(135deg,#F0FDFF,#ECFEFF);
+  display:flex;align-items:center;justify-content:center;
+}
+.draw-hint{font-size:.65rem;color:#0891B2;font-weight:700;margin-top:.2rem;}
+
+/* ─── ACT 4: STAMP ─── */
+.stamp-row{display:flex;align-items:center;justify-content:space-around;gap:1rem;flex-wrap:wrap;}
+.stamp-block{display:flex;flex-direction:column;align-items:center;gap:.4rem;}
+.stamp-num{
+  font-size:3.2rem;font-weight:900;
+  font-family:'Arial Black',sans-serif;color:#0E7490;line-height:1;
+}
+.stamp-circles{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;}
+.stamp-c{
+  width:28px;height:28px;border-radius:50%;
+  border:2.5px dashed #A5F3FC;background:#F0FDFF;
+}
+.stamp-c.filled{background:#0891B2;border-color:#0891B2;}
+.stamp-lbl{font-size:.7rem;font-weight:700;color:#0E7490;text-align:center;}
+
+/* ─── ACT 5: WRITE FREE ─── */
+.write-lines{display:flex;flex-direction:column;gap:.55rem;}
+.write-line{
+  border-bottom:2.5px solid #A5F3FC;height:2.8rem;
+  display:flex;align-items:flex-end;padding-bottom:.15rem;gap:.5rem;
+  background:repeating-linear-gradient(transparent,transparent 2.5rem,#E0F9FF 2.5rem,#E0F9FF 2.55rem);
+}
+.write-starter{
+  font-family:'Arial Black',sans-serif;font-size:2.2rem;font-weight:900;
+  color:#A5F3FC;line-height:1;
+}
+
+/* ─── REWARD ─── */
+.reward{
+  background:linear-gradient(135deg,#ECFEFF,#E0F9FF);
+  border:2px solid #67E8F9;border-radius:12px;
+  padding:.6rem .9rem;display:flex;align-items:center;gap:.8rem;
+}
+.rew-ico{font-size:2rem;}
+.rew-text{flex:1;}
+.rew-title{font-size:.85rem;font-weight:800;color:#0E7490;}
+.rew-sub{font-size:.72rem;color:#0891B2;margin-top:.1rem;}
+.rew-stars{font-size:1.4rem;letter-spacing:3px;}
+
+/* FOOTER */
+.ftr{
+  background:linear-gradient(90deg,#0E7490,#0891B2,#7C3AED);
+  padding:.45rem 1.4rem;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:auto;
+}
+.ftr-l{font-family:'Amiri',serif;font-size:.85rem;color:rgba(255,255,255,.75);}
+.ftr-m{font-size:.95rem;letter-spacing:4px;}
+.ftr-r{font-size:.75rem;color:rgba(255,255,255,.6);font-weight:700;}
+
+/* PRINT */
+@media print{
+  body{background:#fff;padding:0;}
+  .toolbar{display:none!important;}
+  .sheet{width:100%;box-shadow:none;min-height:100vh;}
+  @page{size:A4;margin:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>📄 ورقة نشاط 2 — الرقم 2 💎</span>
+  <button class="tbtn p" onclick="window.print()">🖨️ طباعة</button>
+</div>
+
+<div class="sheet">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div>
+      <div class="hdr-brand">🌍 جيو-عالم</div>
+      <div class="hdr-title">الرقم اثنان</div>
+      <div class="hdr-sub">ألوّن وأوصّل وأرسم! 🎨</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:2rem;letter-spacing:5px;">💎💎</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.6);">نشاط إبداعي</div>
+    </div>
+    <div style="text-align:center;">
+      <div class="hdr-num">2</div>
+      <div class="sheet-badge">ورقة نشاط 2 من 2</div>
+    </div>
+  </div>
+
+  <!-- NAME BAR -->
+  <div class="namebar">
+    <span class="nl">📝 اسمي:</span>
+    <div class="nline"></div>
+    <span class="nl">📅 التاريخ:</span>
+    <div class="nline sm"></div>
+    <div class="stars-row">⭐⭐⭐</div>
+  </div>
+
+  <div class="body">
+
+    <!-- ACT 1: COLOR -->
+    <div class="sec">
+      <div class="sec-hdr">
+        <div class="sec-bubble">1</div>
+        <span class="sec-lbl">لوّن الكريستالَين الاثنين! 🎨</span>
+        <span class="sec-inst">استخدم أي لون تحبه</span>
+      </div>
+      <div class="color-row">
+
+        <!-- Crystal 1 big -->
+        <div class="color-block">
+          <svg width="85" height="125" viewBox="0 0 85 125">
+            <defs>
+              <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff"/>
+                <stop offset="100%" stop-color="#F0FDFF"/>
+              </linearGradient>
+            </defs>
+            <polygon points="42,3 80,30 80,95 42,122 4,95 4,30"
+              fill="url(#cg1)" stroke="#0891B2" stroke-width="2.5"/>
+            <polygon points="42,3 80,30 42,36"
+              fill="white" stroke="#A5F3FC" stroke-width="1.5"/>
+            <polygon points="4,30 42,36 42,122"
+              fill="white" stroke="#67E8F9" stroke-width="1.5"/>
+            <line x1="42" y1="3" x2="42" y2="122" stroke="#E0F9FF" stroke-width="1" stroke-dasharray="4 3"/>
+            <circle cx="33" cy="48" r="5" fill="white" stroke="#A5F3FC" stroke-width="1.5"/>
+          </svg>
+          <div class="color-lbl">الكريستال الأول</div>
+          <div class="palette">
+            <div class="pal-dot" style="background:#3B82F6;"></div>
+            <div class="pal-dot" style="background:#8B5CF6;"></div>
+            <div class="pal-dot" style="background:#10B981;"></div>
+            <div class="pal-dot" style="background:#F59E0B;"></div>
+            <div class="pal-dot" style="background:#EF4444;"></div>
+          </div>
+          <div class="color-note">اختر لوناً!</div>
+        </div>
+
+        <!-- Number in middle -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+          <div style="font-family:'Arial Black',sans-serif;font-size:4rem;font-weight:900;color:#0891B2;line-height:1;text-shadow:2px 2px 0 rgba(8,145,178,.2);">2</div>
+          <div style="font-family:'Amiri',serif;font-size:1.3rem;color:#0E7490;font-weight:700;">اثنان</div>
+          <div style="font-size:1.5rem;letter-spacing:5px;">💎💎</div>
+        </div>
+
+        <!-- Crystal 2 big -->
+        <div class="color-block">
+          <svg width="72" height="105" viewBox="0 0 72 105">
+            <defs>
+              <linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff"/>
+                <stop offset="100%" stop-color="#FAF5FF"/>
+              </linearGradient>
+            </defs>
+            <polygon points="36,3 68,26 68,79 36,102 4,79 4,26"
+              fill="url(#cg2)" stroke="#7C3AED" stroke-width="2.5"/>
+            <polygon points="36,3 68,26 36,31"
+              fill="white" stroke="#C4B5FD" stroke-width="1.5"/>
+            <polygon points="4,26 36,31 36,102"
+              fill="white" stroke="#DDD6FE" stroke-width="1.5"/>
+            <line x1="36" y1="3" x2="36" y2="102" stroke="#EDE9FE" stroke-width="1" stroke-dasharray="4 3"/>
+            <circle cx="28" cy="42" r="4" fill="white" stroke="#C4B5FD" stroke-width="1.5"/>
+          </svg>
+          <div class="color-lbl">الكريستال الثاني</div>
+          <div class="palette">
+            <div class="pal-dot" style="background:#7C3AED;"></div>
+            <div class="pal-dot" style="background:#EC4899;"></div>
+            <div class="pal-dot" style="background:#F97316;"></div>
+            <div class="pal-dot" style="background:#14B8A6;"></div>
+            <div class="pal-dot" style="background:#EAB308;"></div>
+          </div>
+          <div class="color-note">اختر لوناً!</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ACTS 2 & 3 side by side -->
+    <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:.85rem;">
+
+      <!-- ACT 2: CONNECT -->
+      <div class="sec">
+        <div class="sec-hdr">
+          <div class="sec-bubble">2</div>
+          <span class="sec-lbl">وصّل بالخط 🖊️</span>
+        </div>
+        <div class="connect-wrap">
+          <div class="connect-col">
+            <div class="c-box num">2</div>
+            <div class="c-box word">اثنان</div>
+            <div class="c-box emoji">💎💎</div>
+            <div class="c-box word" style="font-size:1.1rem;">TWO</div>
+          </div>
+          <div class="connect-mid">
+            <span class="connect-hint">وصّل هنا</span>
+          </div>
+          <div class="c-right">
+            <div class="c-right-box emoji">✌️</div>
+            <div class="c-right-box num">2</div>
+            <div class="c-right-box word">اثنان</div>
+            <div class="c-right-box emoji">💎💎</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 3: DRAW -->
+      <div class="sec">
+        <div class="sec-hdr">
+          <div class="sec-bubble">3</div>
+          <span class="sec-lbl">أكمل الصورة! 🎨</span>
+        </div>
+        <div class="draw-grid">
+          <div class="draw-card">
+            <div class="draw-example">💎</div>
+            <div class="draw-box"><span style="font-size:.65rem;color:#A5F3FC;font-weight:700;">ارسم كريستالاً ثانياً</span></div>
+            <div class="draw-hint">أضف 1 أخرى = 2</div>
+          </div>
+          <div class="draw-card">
+            <div class="draw-example">🌋</div>
+            <div class="draw-box"><span style="font-size:.65rem;color:#A5F3FC;font-weight:700;">ارسم بركاناً ثانياً</span></div>
+            <div class="draw-hint">أضف 1 أخرى = 2</div>
+          </div>
+          <div class="draw-card">
+            <div class="draw-example">⭐</div>
+            <div class="draw-box"><span style="font-size:.65rem;color:#A5F3FC;font-weight:700;">ارسم نجمة ثانية</span></div>
+            <div class="draw-hint">أضف 1 أخرى = 2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 4: STAMP / FILL CIRCLES -->
+    <div class="sec">
+      <div class="sec-hdr">
+        <div class="sec-bubble">4</div>
+        <span class="sec-lbl">لوّن بالعدد الصحيح 🖍️</span>
+        <span class="sec-inst">لوّن فقط الدوائر بقدر العدد</span>
+      </div>
+      <div class="stamp-row">
+        <div class="stamp-block">
+          <div class="stamp-num">1</div>
+          <div class="stamp-circles">
+            <div class="stamp-c filled"></div>
+            <div class="stamp-c"></div>
+            <div class="stamp-c"></div>
+            <div class="stamp-c"></div>
+          </div>
+          <div class="stamp-lbl">لوّن 1 دائرة فقط</div>
+        </div>
+        <div class="stamp-block">
+          <div class="stamp-num" style="color:#7C3AED;">2</div>
+          <div class="stamp-circles">
+            <div class="stamp-c" style="border-color:#C4B5FD;"></div>
+            <div class="stamp-c" style="border-color:#C4B5FD;"></div>
+            <div class="stamp-c" style="border-color:#C4B5FD;"></div>
+            <div class="stamp-c" style="border-color:#C4B5FD;"></div>
+          </div>
+          <div class="stamp-lbl" style="color:#7C3AED;">لوّن 2 دوائر فقط ✨</div>
+        </div>
+        <div class="stamp-block">
+          <div class="stamp-num" style="color:#0E7490;">3</div>
+          <div class="stamp-circles">
+            <div class="stamp-c" style="border-color:#A5F3FC;"></div>
+            <div class="stamp-c" style="border-color:#A5F3FC;"></div>
+            <div class="stamp-c" style="border-color:#A5F3FC;"></div>
+            <div class="stamp-c" style="border-color:#A5F3FC;"></div>
+          </div>
+          <div class="stamp-lbl" style="color:#0E7490;">لوّن 3 دوائر فقط</div>
+        </div>
+        <div class="stamp-block">
+          <div class="stamp-num" style="color:#059669;">4</div>
+          <div class="stamp-circles">
+            <div class="stamp-c" style="border-color:#A7F3D0;"></div>
+            <div class="stamp-c" style="border-color:#A7F3D0;"></div>
+            <div class="stamp-c" style="border-color:#A7F3D0;"></div>
+            <div class="stamp-c" style="border-color:#A7F3D0;"></div>
+          </div>
+          <div class="stamp-lbl" style="color:#059669;">لوّن 4 دوائر فقط</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 5: FREE WRITE -->
+    <div class="sec">
+      <div class="sec-hdr">
+        <div class="sec-bubble">5</div>
+        <span class="sec-lbl">اكتب الرقم 2 وكلمة اثنان ✏️</span>
+      </div>
+      <div class="write-lines">
+        <div class="write-line">
+          <span class="write-starter">2</span>
+        </div>
+        <div class="write-line">
+          <svg width="85" height="30" viewBox="0 0 85 30" style="opacity:.25;">
+            <text x="3" y="24" font-family="Amiri,serif" font-size="22" font-weight="700" fill="#0891B2">اثنان</text>
+          </svg>
+        </div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+
+    <!-- REWARD -->
+    <div class="reward">
+      <span class="rew-ico">🌟</span>
+      <div class="rew-text">
+        <div class="rew-title">عمل رائع! أنت فنان جيولوجي صغير!</div>
+        <div class="rew-sub">تعلمت: 2 = اثنان = TWO = 💎💎 — كل هذه تعني نفس الشيء!</div>
+      </div>
+      <div class="rew-stars">⭐⭐⭐</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="ftr">
+    <span class="ftr-l">🌍 جيو-عالم — التعلم بالاكتشاف</span>
+    <span class="ftr-m">💎💎</span>
+    <span class="ftr-r">الرقم 2 — ورقة 2 من 2</span>
+  </div>
+
+</div>
+</body>
+</html>
